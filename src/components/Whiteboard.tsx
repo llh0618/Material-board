@@ -39,12 +39,15 @@ import {
   Trash2,
 } from 'lucide-react';
 import type { Board, BoardEdge, GroupFrame, MaterialCard, PositionUpdate } from '../shared/types';
+import { CardDetailModal } from './CardDetailModal';
 import { GroupFrameNode } from './GroupFrameNode';
 import { MaterialCardNode } from './MaterialCardNode';
 
 interface WhiteboardProps {
   board: Board;
   writingOpen: boolean;
+  detailCard: MaterialCard | null;
+  onCloseDetail: () => void;
   onToggleWriting: () => void;
   onRenameBoard: (name: string) => void;
   onAddNoteCard: () => void;
@@ -93,6 +96,8 @@ function getNodeBox(n: Node): { x: number; y: number; w: number; h: number } {
 const WhiteboardInner: React.FC<WhiteboardProps> = ({
   board,
   writingOpen,
+  detailCard,
+  onCloseDetail,
   onToggleWriting,
   onRenameBoard,
   onAddNoteCard,
@@ -723,6 +728,17 @@ const WhiteboardInner: React.FC<WhiteboardProps> = ({
           </div>
         )}
       </div>
+
+      {/* Card detail overlay scoped strictly inside whiteboard so sidebar & writing pane remain usable */}
+      {detailCard && (
+        <CardDetailModal
+          card={detailCard}
+          onClose={onCloseDetail}
+          onUpdate={onUpdateCard}
+          onDelete={onDeleteCard}
+          onOpenSource={onOpenSource}
+        />
+      )}
     </div>
   );
 };

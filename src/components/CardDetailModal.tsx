@@ -69,11 +69,11 @@ export const CardDetailModal: React.FC<CardDetailModalProps> = ({
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-black/35 backdrop-blur-[2px] flex items-center justify-center p-6"
+      className="absolute inset-0 z-40 bg-black/20 backdrop-blur-[1.5px] flex items-center justify-center p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[88vh] bg-white rounded-2xl shadow-2xl border border-border flex flex-col overflow-hidden"
+        className="w-full max-w-xl max-h-[92%] bg-white rounded-2xl shadow-2xl border border-border flex flex-col overflow-hidden"
       >
         {/* Header */}
         <div className="px-5 py-3.5 border-b border-border flex items-center justify-between bg-[#FCFCFA]">
@@ -129,7 +129,7 @@ export const CardDetailModal: React.FC<CardDetailModalProps> = ({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="例如：核心观点 / 关键数据 / 反常识案例…"
-              className="w-full px-3 py-2 rounded-lg border border-border bg-paper/50 focus:bg-white focus:border-accent outline-none text-sm"
+              className="select-text w-full px-3 py-2 rounded-lg border border-border bg-paper/50 focus:bg-white focus:border-accent outline-none text-sm"
             />
           </div>
 
@@ -142,7 +142,7 @@ export const CardDetailModal: React.FC<CardDetailModalProps> = ({
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 rows={7}
-                className="w-full px-3 py-2 rounded-lg border border-border bg-paper/50 focus:bg-white focus:border-accent outline-none text-sm leading-relaxed resize-y"
+                className="select-text w-full px-3 py-2 rounded-lg border border-border bg-paper/50 focus:bg-white focus:border-accent outline-none text-sm leading-relaxed resize-y"
               />
             </div>
           )}
@@ -154,7 +154,7 @@ export const CardDetailModal: React.FC<CardDetailModalProps> = ({
               onChange={(e) => setNote(e.target.value)}
               rows={2}
               placeholder="这条素材准备怎么用？能串起哪条脉络？"
-              className="w-full px-3 py-2 rounded-lg border border-amber-200/80 bg-amber-50/40 focus:bg-white focus:border-amber-400 outline-none text-sm leading-relaxed resize-y"
+              className="select-text w-full px-3 py-2 rounded-lg border border-amber-200/80 bg-amber-50/40 focus:bg-white focus:border-amber-400 outline-none text-sm leading-relaxed resize-y"
             />
           </div>
 

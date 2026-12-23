@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { BoardEdge, GroupFrame, MaterialCard, PositionUpdate, StoreSnapshot } from './shared/types';
-import { CardDetailModal } from './components/CardDetailModal';
 import { Sidebar } from './components/Sidebar';
 import { Whiteboard } from './components/Whiteboard';
 import { WritingPane } from './components/WritingPane';
@@ -273,6 +272,8 @@ export const App: React.FC = () => {
       <Whiteboard
         board={activeBoard}
         writingOpen={writingOpen}
+        detailCard={detailCard}
+        onCloseDetail={() => setDetailCardId(null)}
         onToggleWriting={() => setWritingOpen((v) => !v)}
         onRenameBoard={(name) => handleRenameBoard(activeBoard.id, name)}
         onAddNoteCard={handleAddNoteCard}
@@ -304,16 +305,6 @@ export const App: React.FC = () => {
           }
           onClose={() => setWritingOpen(false)}
           onStartResize={handleStartResize}
-        />
-      )}
-
-      {detailCard && (
-        <CardDetailModal
-          card={detailCard}
-          onClose={() => setDetailCardId(null)}
-          onUpdate={handleUpdateCard}
-          onDelete={handleDeleteCard}
-          onOpenSource={(url) => void window.materialBoard.openExternal(url)}
         />
       )}
     </div>
