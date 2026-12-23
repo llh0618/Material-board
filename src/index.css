@@ -1,0 +1,334 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: #1f1f1d;
+    font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+  }
+
+  html.main-window,
+  html.main-window body,
+  html.main-window #root {
+    background-color: #f7f6f2;
+  }
+
+  html.transparent-window,
+  html.transparent-window body,
+  html.transparent-window #root {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6d3cb;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b9b5ab;
+}
+
+/* React Flow polish */
+.react-flow__attribution {
+  display: none !important;
+}
+
+.react-flow__handle {
+  width: 10px !important;
+  height: 10px !important;
+  background: #ffffff !important;
+  border: 2px solid #9ca3af !important;
+  opacity: 0;
+  transition: opacity 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+.react-flow__node:hover .react-flow__handle,
+.react-flow__node.selected .react-flow__handle,
+.react-flow__handle.connectingto {
+  opacity: 1;
+}
+
+.react-flow__handle:hover {
+  border-color: #4f46e5 !important;
+  transform: scale(1.25);
+}
+
+.react-flow__controls {
+  border: 1px solid #e7e5df !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05) !important;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: #ffffff !important;
+  border-bottom: 1px solid #f0eee9 !important;
+  color: #4b4a45 !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #f3f2ed !important;
+}
+
+.react-flow__minimap {
+  border: 1px solid #e7e5df !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+
+.react-flow__edge-path {
+  stroke: #8c8a83;
+  stroke-width: 1.8;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #4f46e5 !important;
+  stroke-width: 2.4 !important;
+}
+
+/* Marquee box selection */
+.react-flow__selection {
+  background: rgba(79, 70, 229, 0.10) !important;
+  border: 1.5px solid #4f46e5 !important;
+  border-radius: 6px;
+}
+
+.react-flow__nodesselection-rect {
+  background: rgba(79, 70, 229, 0.05) !important;
+  border: 1.5px dashed rgba(79, 70, 229, 0.55) !important;
+  border-radius: 10px;
+}
+
+/* Bounded ripple ring inside floating ball transparent window */
+@keyframes orb-ripple {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.orb-ripple-ring {
+  animation: orb-ripple 1.05s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Typora-like live WYSIWYG Markdown editor (Tiptap) */
+.tiptap {
+  outline: none;
+  min-height: 100%;
+  font-size: 15px;
+  line-height: 1.82;
+  color: #1f1f1d;
+  word-break: break-word;
+}
+
+.tiptap p {
+  margin: 0.42rem 0;
+}
+
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #a5a29a;
+  pointer-events: none;
+  height: 0;
+}
+
+.tiptap h1 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 1.15rem 0 0.55rem;
+  letter-spacing: -0.015em;
+}
+
+.tiptap h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 1rem 0 0.45rem;
+}
+
+.tiptap h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 0.85rem 0 0.35rem;
+}
+
+.tiptap blockquote {
+  border-left: 3.5px solid #4f46e5;
+  padding: 0.4rem 0.9rem;
+  margin: 0.65rem 0;
+  background: #f5f4ff;
+  color: #37352f;
+  border-radius: 0 8px 8px 0;
+}
+
+.tiptap ul,
+.tiptap ol {
+  padding-left: 1.45rem;
+  margin: 0.45rem 0;
+}
+
+.tiptap ul {
+  list-style: disc;
+}
+
+.tiptap ol {
+  list-style: decimal;
+}
+
+.tiptap li {
+  margin: 0.22rem 0;
+}
+
+.tiptap li p {
+  margin: 0;
+}
+
+.tiptap strong {
+  font-weight: 700;
+  color: #141413;
+}
+
+.tiptap em {
+  font-style: italic;
+}
+
+.tiptap code {
+  background: #f0eee9;
+  color: #3730a3;
+  padding: 0.12rem 0.36rem;
+  border-radius: 5px;
+  font-size: 0.88em;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+
+.tiptap pre {
+  background: #1f1f1d;
+  color: #f7f6f2;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin: 0.7rem 0;
+  line-height: 1.6;
+}
+
+.tiptap pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.tiptap hr {
+  border: none;
+  border-top: 1.5px solid #e7e5df;
+  margin: 1.1rem 0;
+}
+
+.tiptap s {
+  color: #7c7972;
+}
+
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Writing pane markdown preview */
+.md-preview h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0.9rem 0 0.5rem;
+}
+.md-preview h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0.8rem 0 0.4rem;
+}
+.md-preview h3 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin: 0.65rem 0 0.35rem;
+}
+.md-preview p {
+  margin: 0.45rem 0;
+  line-height: 1.75;
+}
+.md-preview blockquote {
+  border-left: 3px solid #4f46e5;
+  padding: 0.35rem 0.75rem;
+  margin: 0.6rem 0;
+  background: #f4f3ff;
+  color: #37352f;
+  border-radius: 0 6px 6px 0;
+}
+.md-preview ul,
+.md-preview ol {
+  padding-left: 1.4rem;
+  margin: 0.45rem 0;
+}
+.md-preview ul {
+  list-style: disc;
+}
+.md-preview ol {
+  list-style: decimal;
+}
+.md-preview li {
+  margin: 0.25rem 0;
+  line-height: 1.65;
+}
+.md-preview a {
+  color: #4f46e5;
+  text-decoration: underline;
+}
+.md-preview img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 0.5rem 0;
+}
+.md-preview code {
+  background: #f0eee9;
+  padding: 0.12rem 0.32rem;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+.md-preview pre {
+  background: #1f1f1d;
+  color: #f7f6f2;
+  padding: 0.75rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 0.6rem 0;
+}
+.md-preview pre code {
+  background: transparent;
+  padding: 0;
+}

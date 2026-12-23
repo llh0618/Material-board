@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-electron/
+dist-test/
+release/
+.cache/
+.test_ud/
+data/
+native/*.exe
+*.log
+sync-and-run.bat
