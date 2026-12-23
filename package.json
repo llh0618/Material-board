@@ -2,6 +2,16 @@
   "name": "material-board",
   "version": "1.0.0",
   "description": "素材板 - 面向 Edge 浏览器零阻力采集、脉络整理与分屏写作的 Windows 桌面软件",
+  "author": "llh0618",
+  "license": "MIT",
+  "homepage": "https://github.com/llh0618/Material-board",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/llh0618/Material-board.git"
+  },
+  "bugs": {
+    "url": "https://github.com/llh0618/Material-board/issues"
+  },
   "main": "dist-electron/main.cjs",
   "private": true,
   "scripts": {
@@ -48,7 +58,7 @@
   "build": {
     "appId": "com.materialboard.app",
     "productName": "素材板",
-    "artifactName": "${productName}-Setup-${version}.${ext}",
+    "artifactName": "MaterialBoard-Setup-${version}.${ext}",
     "directories": {
       "output": "release",
       "buildResources": "build"
